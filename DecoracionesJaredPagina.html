@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DecoracionJared — Velas aromáticas</title>
+  <meta name="description" content="Velas aromáticas artesanales para eventos, regalos y hogar. Envíos a todo México." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#f8fafc; --bg2:#faf5ff; --text:#0a0a0a; --muted:#6b7280; --border:#e5e7eb; --black:#111; --accent:#111; --ring:#111;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";color:var(--text);}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    button{cursor:pointer}
+    .container{max-width:1120px;margin-inline:auto;padding:0 16px}
+    .surface{background:white;border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:12px;padding:.7rem 1rem;font-weight:600;border:1px solid var(--border);background:#fff}
+    .btn.primary{background:var(--black);color:#fff;border-color:var(--black)}
+    .btn.ghost:hover{background:#f6f6f6}
+    .badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:.15rem .5rem;font-size:.75rem;font-weight:600}
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    header .row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    nav a{font-size:.95rem;margin-left:18px;text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .hero{background:radial-gradient(circle at 30% 10%, var(--bg1), transparent 40%),radial-gradient(circle at 70% 30%, var(--bg2), transparent 35%)}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:24px;padding:56px 0}
+    @media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:40px}}
+    h1{font-size:clamp(32px,4.5vw,52px);line-height:1.05;margin:0}
+    p.lead{color:#374151;margin-top:12px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .controls{display:flex;flex-direction:column;gap:12px}
+    @media(min-width:920px){.controls{flex-direction:row;align-items:center;justify-content:space-between}}
+    .inputs{display:flex;flex-wrap:wrap;gap:10px}
+    .field{display:flex;align-items:center;gap:8px;border:1px solid var(--border);padding:.45rem .6rem;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+    .field input, .field select{border:none;outline:none;font:inherit;background:transparent}
+    .grid{display:grid;gap:16px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .card{overflow:hidden}
+    .card .media{aspect-ratio:4/3;overflow:hidden}
+    .card .media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+    .card:hover .media img{transform:scale(1.035)}
+    .card .body{padding:12px}
+    .row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .muted{color:var(--muted)}
+    .stars{display:inline-flex;gap:2px}
+    .stars span{font-size:14px}
+    .section{padding:40px 0;border-top:1px solid var(--border);background:#fff}
+    .section.alt{background:#ffffffb3}
+    .list{margin:0;padding-left:18px}
+    .pack{display:grid;gap:16px}
+    @media(min-width:900px){.pack{grid-template-columns:1fr 1fr}}
+
+    /* Cart Drawer */
+    .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;}
+    .drawer{position:fixed;top:0;right:-420px;height:100dvh;max-width:420px;width:100%;background:#fff;border-left:1px solid var(--border);box-shadow:-8px 0 20px rgba(0,0,0,.06);transition:.35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+    .drawer.open{right:0}
+    .drawer-mask.open{opacity:1;pointer-events:auto}
+    .cart-item{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .qty{display:inline-flex;align-items:center;gap:6px}
+    .qty button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:4px}
+    footer.site{border-top:1px solid var(--border);padding:32px 0;background:#fff}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <a href="#inicio" class="row-between" style="gap:8px;text-decoration:none;font-weight:800">
+        <span style="display:inline-block;width:22px;height:22px;">🕯️</span>
+        <span>DecoracionJared</span>
+      </a>
+      <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#destacados">Destacados</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+        <button id="openCart" class="btn">🛒 <span id="cartCount">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Velas aromáticas para cada momento ✨</h1>
+          <p class="lead">Hechas a mano con cera de soya y fragancias premium. Perfectas para <b>eventos</b>, <b>regalos</b> y para convertir tu hogar en un oasis.</p>
+          <div class="chips">
+            <span class="badge">🌿 Ingredientes naturales</span>
+            <span class="badge">🔒 Pago seguro</span>
+            <span class="badge">🚚 Envío gratis ≥ $999</span>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#catalogo" class="btn primary">Ver catálogo</a>
+            <a href="#contacto" class="btn">Cotizar eventos</a>
+          </div>
+        </div>
+        <div class="surface" style="overflow:hidden;border-radius:24px">
+          <img alt="Colección de velas" src="https://images.unsplash.com/photo-1519710884005-7aa4b0f7b3c8?q=80&w=1600&auto=format&fit=crop" />
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="section alt">
+      <div class="container">
+        <div class="controls">
+          <div>
+            <h2 style="margin:0;font-size:28px">Catálogo</h2>
+            <div class="muted" style="font-size:14px">Encuentra tu aroma ideal y arma tu carrito.</div>
+          </div>
+          <div class="inputs">
+            <label class="field" style="min-width:260px">
+              🔎
+              <input id="q" placeholder="Buscar por nombre, aroma, etiqueta…" />
+            </label>
+            <label class="field">
+              🌸
+              <select id="f-aroma">
+                <option value="">Aroma (todos)</option>
+                <option>Vainilla</option>
+                <option>Lavanda</option>
+                <option>Cítricos</option>
+                <option>Canela</option>
+                <option>Eucalipto</option>
+                <option>Rosa</option>
+              </select>
+            </label>
+            <label class="field">
+              🎁
+              <select id="f-ocas">
+                <option value="">Ocasión (todas)</option>
+                <option>Relax</option>
+                <option>Boda</option>
+                <option>Cumpleaños</option>
+                <option>Navidad</option>
+                <option>Decoración</option>
+              </select>
+            </label>
+            <label class="field">
+              ↕️
+              <select id="f-sort">
+                <option value="recomendado">Recomendado</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="rating">Mejor calificación</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="grid" class="grid" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <section id="destacados" class="section">
+      <div class="container">
+        <h2 style="margin:0 0 6px 0;font-size:28px">Paquetes para eventos</h2>
+        <div class="muted" style="font-size:14px">Ahorra en bodas, cumpleaños y más.</div>
+        <div class="pack" style="margin-top:16px">
+          <div class="surface" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="row-between"><h3>Pack Evento (6)</h3><span class="badge">Ahorra 10%</span></div>
+              <ul class="list muted">
+                <li>Elige aromas y colores</li>
+                <li>Etiquetas personalizadas</li>
+                <li>Entrega: 3–7 días hábiles</li>
+              </ul>
+            </div>
+            <div class="row-between" style="margin-top:10px">
+              <div style="font-weight:800;font-size:20px">$1,299</div>
+              <button class="btn primary" data-add="cj-007">Añadir 🛒</button>
+            </div>
+          </div>
+          <div class="surface" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="row-between"><h3>Pack Evento (12)</h3><span class="badge">Ahorra 15%</span></div>
+              <ul class="list muted">
+                <li>Elige aromas y colores</li>
+                <li>Etiquetas personalizadas</li>
+                <li>Entrega: 3–7 días hábiles</li>
+              </ul>
+            </div>
+            <div class="row-between" style="margin-top:10px">
+              <div style="font-weight:800;font-size:20px">$2,399</div>
+              <button class="btn primary" data-add="cj-004">Añadir 🛒</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section alt">
+      <div class="container">
+        <h2 style="margin:0 0 6px 0;font-size:28px">Preguntas frecuentes</h2>
+        <details class="surface" style="padding:14px;margin-top:10px">
+          <summary style="font-weight:700;cursor:pointer">¿De qué están hechas las velas?</summary>
+          <p class="muted">Usamos cera de soya, mechas de algodón y fragancias libres de ftalatos. Empacamos con materiales reciclables.</p>
+        </details>
+        <details class="surface" style="padding:14px;margin-top:10px">
+          <summary style="font-weight:700;cursor:pointer">¿Cuánto tarda el envío?</summary>
+          <p class="muted">Entre 2 y 5 días hábiles en México. Envío gratis en compras desde $999.</p>
+        </details>
+        <details class="surface" style="padding:14px;margin-top:10px">
+          <summary style="font-weight:700;cursor:pointer">¿Hacen pedidos para eventos?</summary>
+          <p class="muted">Sí. Personalizamos etiquetas, colores y aromas. Escríbenos con la fecha del evento y cantidad.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container" style="display:grid;gap:16px;grid-template-columns:1fr;}">
+        <h2 style="margin:0 0 6px 0;font-size:28px">Contacto y cotizaciones</h2>
+        <div style="display:grid;gap:16px;grid-template-columns:1fr;}">
+          <form id="contactForm" class="surface" style="padding:16px">
+            <label style="display:block;font-weight:600;font-size:14px">Nombre
+              <input required name="name" class="surface" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:12px" />
+            </label>
+            <label style="display:block;font-weight:600;font-size:14px;margin-top:10px">Correo
+              <input required type="email" name="email" class="surface" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:12px" />
+            </label>
+            <label style="display:block;font-weight:600;font-size:14px;margin-top:10px">Mensaje
+              <textarea required rows="4" name="message" class="surface" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:12px" placeholder="Fecha del evento, cantidad y aromas…"></textarea>
+            </label>
+            <button class="btn primary" style="margin-top:12px">Enviar por WhatsApp</button>
+          </form>
+          <div class="surface" style="padding:16px">
+            <h3 style="margin:0">Atención al cliente</h3>
+            <ul class="muted" style="font-size:14px;list-style:none;padding:0;margin:10px 0 0 0;display:grid;gap:8px">
+              <li>💬 <a href="https://wa.me/5215512345678" target="_blank" rel="noreferrer">WhatsApp</a></li>
+              <li>✉️ <a href="mailto:hola@decoracionjared.mx">hola@decoracionjared.mx</a></li>
+              <li>📍 CDMX, Gustavo.A.Madero</li>
+              <li>🕘 Lun–Sáb 9:00–18:00</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container row-between" style="gap:12px;flex-wrap:wrap">
+      <div style="font-weight:700">🕯️ DecoracionJared</div>
+      <div class="muted" style="font-size:14px">© <span id="year"></span> DecoracionJared. Hecho con ❤ en México.</div>
+      <div style="display:flex;gap:12px;font-size:14px">
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Devoluciones</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrito (Drawer) -->
+  <div id="mask" class="drawer-mask"></div>
+  <aside id="drawer" class="drawer" aria-modal="true" role="dialog">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)">
+      <h3 style="margin:0">Tu carrito</h3>
+      <button id="closeCart" class="btn">✖</button>
+    </div>
+    <div id="cartItems" style="flex:1;overflow:auto"></div>
+    <div style="border-top:1px solid var(--border);padding:14px">
+      <div class="row-between"><span>Subtotal</span><b id="subtotal">$0</b></div>
+      <div class="row-between"><span>Envío</span><b id="shipping">$0</b></div>
+      <div class="row-between" style="margin-top:6px;font-size:18px"><span>Total</span><b id="total">$0</b></div>
+      <div id="freeHint" class="muted" style="font-size:12px;margin-top:6px"></div>
+      <div style="display:grid;gap:8px;margin-top:12px">
+        <button id="checkout" class="btn primary">Finalizar compra</button>
+        <button id="clearCart" class="btn">Vaciar carrito</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:8px">Pagos seguros con tarjetas y transferencias. Facturamos.</p>
+    </div>
+  </aside>
+
+  <script>
+    const MXN = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+    const SHIPPING_THRESHOLD = 999; const SHIPPING_COST = 120;
+
+    const PRODUCTS = [
+      {id:'cj-001',name:'Vela de Soya Premium Vainilla',price:249,rating:4.8,aroma:'Vainilla',occasion:['Relax','Decoración'],size:'200 g',burnHours:40,image:'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop',tags:['Artesanal','Soya','Hecho en México']},
+      {id:'cj-002',name:'Vela Aromática de Lavanda Noche',price:279,rating:4.7,aroma:'Lavanda',occasion:['Relax','Decoración'],size:'220 g',burnHours:45,image:'https://images.unsplash.com/photo-1542233637-0c1ceda3b546?q=80&w=1200&auto=format&fit=crop',tags:['Relajante','Aceites esenciales']},
+      {id:'cj-003',name:'Vela Cítrica Amanecer (Naranja & Limón)',price:259,rating:4.5,aroma:'Cítricos',occasion:['Cumpleaños','Decoración'],size:'180 g',burnHours:32,image:'https://images.unsplash.com/photo-1602874801009-98df0d0a604a?q=80&w=1200&auto=format&fit=crop',tags:['Energizante','Vegana']},
+      {id:'cj-004',name:'Vela Canela Festiva',price:299,rating:4.6,aroma:'Canela',occasion:['Navidad','Cumpleaños'],size:'250 g',burnHours:50,image:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop',tags:['Cálida','Temporada']},
+      {id:'cj-005',name:'Vela Eucalipto Spa',price:289,rating:4.9,aroma:'Eucalipto',occasion:['Relax','Decoración'],size:'200 g',burnHours:42,image:'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop',tags:['Refrescante','Purificante']},
+      {id:'cj-006',name:'Vela Rosa Romántica',price:269,rating:4.4,aroma:'Rosa',occasion:['Boda','Decoración'],size:'190 g',burnHours:35,image:'https://images.unsplash.com/photo-1541023652343-1b8b62b5c89f?q=80&w=1200&auto=format&fit=crop',tags:['Romántica','Regalo']},
+      {id:'cj-007',name:'Pack Evento (6 velas surtidas)',price:1399,rating:4.8,aroma:'Cítricos',occasion:['Boda','Cumpleaños','Decoración'],size:'6 x 180 g',burnHours:180,image:'https://images.unsplash.com/photo-1512163143273-bde0e3cc7404?q=80&w=1200&auto=format&fit=crop',tags:['Eventos','Descuento','Surtido']},
+    ];
+
+    const els = {
+      grid: document.getElementById('grid'), q: document.getElementById('q'), aroma: document.getElementById('f-aroma'),
+      ocas: document.getElementById('f-ocas'), sort: document.getElementById('f-sort'), cartCount: document.getElementById('cartCount'),
+      openCart: document.getElementById('openCart'), closeCart: document.getElementById('closeCart'), drawer: document.getElementById('drawer'),
+      mask: document.getElementById('mask'), cartItems: document.getElementById('cartItems'), subtotal: document.getElementById('subtotal'),
+      shipping: document.getElementById('shipping'), total: document.getElementById('total'), freeHint: document.getElementById('freeHint'),
+      checkout: document.getElementById('checkout'), clearCart: document.getElementById('clearCart'), year: document.getElementById('year')
+    };
+    els.year.textContent = new Date().getFullYear();
+
+    const cartKey = 'cj_cart';
+    let cart = JSON.parse(localStorage.getItem(cartKey) || '[]'); // [{id,qty}]
+
+    function saveCart(){ localStorage.setItem(cartKey, JSON.stringify(cart)); }
+
+    function addToCart(id){ const f = cart.find(x=>x.id===id); if(f) f.qty++; else cart.push({id,qty:1}); saveCart(); updateCartBadge(); renderCart(); openDrawer(); }
+    function decFromCart(id){ cart = cart.flatMap(x=> x.id===id ? (x.qty>1 ? [{...x,qty:x.qty-1}] : []) : [x]); saveCart(); updateCartBadge(); renderCart(); }
+    function removeFromCart(id){ cart = cart.filter(x=>x.id!==id); saveCart(); updateCartBadge(); renderCart(); }
+    function clearCart(){ cart = []; saveCart(); updateCartBadge(); renderCart(); }
+
+    function updateCartBadge(){ els.cartCount.textContent = cart.reduce((a,c)=>a+c.qty,0); }
+
+    function productCard(p){
+      return `<div class="surface card">
+        <div class="media"><img alt="${p.name}" src="${p.image}"></div>
+        <div class="body">
+          <div class="row-between"><div style="font-weight:700;font-size:14px">${p.name}</div><div style="font-weight:800">${MXN.format(p.price)}</div></div>
+          <div class="row-between muted" style="font-size:12px"><span>${p.size} • ${p.burnHours} h</span><span class="stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</span></div>
+          <div class="muted" style="font-size:12px;margin-top:4px"><span class="badge">${p.aroma}</span> • ${p.occasion.join(', ')}</div>
+          <button class="btn primary" style="margin-top:8px" data-add="${p.id}">Agregar al carrito 🛒</button>
+        </div>
+      </div>`
+    }
+
+    function renderGrid(){
+      const q = els.q.value.toLowerCase();
+      const a = els.aroma.value; const o = els.ocas.value; const s = els.sort.value;
+      let list = PRODUCTS.filter(p => (p.name+" "+p.aroma+" "+p.occasion.join(" ")+" "+(p.tags||[]).join(" ")).toLowerCase().includes(q));
+      if(a) list = list.filter(p=>p.aroma===a);
+      if(o) list = list.filter(p=>p.occasion.includes(o));
+      if(s==='precio-asc') list.sort((x,y)=>x.price-y.price);
+      else if(s==='precio-desc') list.sort((x,y)=>y.price-x.price);
+      else if(s==='rating') list.sort((x,y)=>y.rating-x.rating);
+      else list.sort((x,y)=>y.rating-x.rating);
+      els.grid.innerHTML = list.map(productCard).join('');
+      // bind add buttons
+      els.grid.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>addToCart(btn.getAttribute('data-add'))));
+    }
+
+    function renderCart(){
+      const detailed = cart.map(it => ({...it, product: PRODUCTS.find(p=>p.id===it.id)})).filter(x=>x.product);
+      if(detailed.length===0){ els.cartItems.innerHTML = `<div class="muted" style="padding:40px 16px;text-align:center">Tu carrito está vacío. Agrega productos del catálogo.</div>`; }
+      else{
+        els.cartItems.innerHTML = detailed.map(it=>`
+          <div class="cart-item">
+            <img src="${it.product.image}" alt="mini" style="width:64px;height:64px;object-fit:cover;border-radius:8px"/>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:14px">${it.product.name}</div>
+              <div class="muted" style="font-size:12px">${it.product.size} • ${it.product.aroma}</div>
+              <div style="font-weight:800;margin-top:4px">${MXN.format(it.product.price*it.qty)}</div>
+              <div class="qty" style="margin-top:6px">
+                <button data-dec="${it.id}">−</button>
+                <span>${it.qty}</span>
+                <button data-inc="${it.id}">+</button>
+                <button class="btn" style="margin-left:8px;padding:4px 8px" data-del="${it.id}">Quitar</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        els.cartItems.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>addToCart(b.getAttribute('data-inc'))));
+        els.cartItems.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>decFromCart(b.getAttribute('data-dec'))));
+        els.cartItems.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>removeFromCart(b.getAttribute('data-del'))));
+      }
+      const subtotal = detailed.reduce((s,it)=> s + it.product.price*it.qty, 0);
+      const shipping = subtotal===0 || subtotal>=SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+      els.subtotal.textContent = MXN.format(subtotal);
+      els.shipping.textContent = shipping===0 ? 'Gratis' : MXN.format(shipping);
+      els.total.textContent = MXN.format(subtotal+shipping);
+      els.freeHint.textContent = (subtotal>0 && subtotal<SHIPPING_THRESHOLD) ? `Agrega ${MXN.format(SHIPPING_THRESHOLD - subtotal)} para obtener envío gratis.` : '';
+    }
+
+    function openDrawer(){ document.body.style.overflow='hidden'; els.drawer.classList.add('open'); els.mask.classList.add('open'); }
+    function closeDrawer(){ document.body.style.overflow='auto'; els.drawer.classList.remove('open'); els.mask.classList.remove('open'); }
+
+    // Events
+    els.q.addEventListener('input', renderGrid);
+    els.aroma.addEventListener('change', renderGrid);
+    els.ocas.addEventListener('change', renderGrid);
+    els.sort.addEventListener('change', renderGrid);
+
+    document.querySelectorAll('[data-add]')?.forEach(btn=>btn.addEventListener('click',()=>addToCart(btn.getAttribute('data-add'))));
+    els.openCart.addEventListener('click', ()=>{renderCart(); openDrawer();});
+    els.closeCart.addEventListener('click', closeDrawer);
+    els.mask.addEventListener('click', closeDrawer);
+    els.clearCart.addEventListener('click', clearCart);
+    els.checkout.addEventListener('click', ()=> alert('Simulación de checkout. Aquí conectarías tu pasarela de pago (Stripe/Mercado Pago).'));
+
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get('name');
+      const msg = data.get('message');
+      const text = encodeURIComponent(`Hola, soy ${name}\n\n${msg}`);
+      window.open(`https://wa.me/5215512345678?text=${text}`, '_blank');
+    });
+
+    // Init
+    renderGrid(); updateCartBadge();
+  </script>
+</body>
+</html>
